@@ -133,7 +133,7 @@ const Stats = () => {
     const promotionsAndOffersTvlValue = formatFullBalance(
       balancesData?.promotionAndOffersTvlBalance,
     );
-    const userTvlValue = `6,117,831 ${ currencySymbol }`;
+    const userTvlValue = formatFullBalance(balancesData?.userTvlBalance);
     const validatorBondedTokensValue = formatFullBalance(
       balancesData?.validatorBondedTokens,
       { allowZero: true },
@@ -308,7 +308,7 @@ const Stats = () => {
         label: 'User TVL',
         value: userTvlValue,
         hint: `Total ${ currencySymbol } locked by users`,
-        isLoading: false,
+        isLoading: ozoneBalancesQuery.isPlaceholderData,
       },
       validatorBondedTokensValue && {
         id: 'validator_bonded_tokens' as const,
